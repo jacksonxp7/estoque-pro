@@ -5,6 +5,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
 import { db } from "./firebase.js";
 import { el, escaparHtml, mostrarStatus } from "./utils.js";
+import { ICONES, estadoVazio } from "./icones.js";
 
 let usuario = null;
 let mensagens = [];
@@ -22,7 +23,8 @@ async function carregar() {
 function renderizar() {
   const container = el("aba-chat");
   container.innerHTML = `
-    <h2 class="aba-titulo">💬 Chat</h2>
+    <h2 class="aba-titulo">Chat</h2>
+    <p class="aba-subtitulo">Conversa com os outros promotores do app.</p>
     <div id="chat-lista">
       ${mensagens.length ? mensagens.map(m => {
         const minha = m.uid === usuario.uid;
@@ -37,7 +39,11 @@ function renderizar() {
           <p class="chat-hora">${hora}</p>
         </div>`;
       }).join("")
-      : `<p class="aviso-vazio">Nenhuma mensagem ainda. Mande a primeira!</p>`}
+      : estadoVazio(
+          ICONES.chat,
+          "Nenhuma mensagem ainda",
+          "Mande a primeira mensagem para a equipe aqui embaixo."
+        )}
     </div>
     <div class="chat-enviar">
       <input id="chat-texto" class="campo" placeholder="Escreva uma mensagem...">

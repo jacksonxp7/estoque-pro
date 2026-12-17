@@ -6,6 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
 import { db } from "./firebase.js";
 import { el, escaparHtml, mostrarStatus } from "./utils.js";
+import { ICONES, estadoVazio } from "./icones.js";
 
 let uid = null;
 let fotos = [];
@@ -48,7 +49,8 @@ function comprimirFoto(arquivo) {
 function renderizar() {
   const container = el("aba-layout");
   container.innerHTML = `
-    <h2 class="aba-titulo">🖼️ Layout</h2>
+    <h2 class="aba-titulo">Layout</h2>
+    <p class="aba-subtitulo">Fotos dos seus pontos e exposições.</p>
     <div class="card">
       <h3>Adicionar foto do layout</h3>
       <input id="layout-arquivo" class="campo" type="file" accept="image/*">
@@ -65,8 +67,11 @@ function renderizar() {
             <button type="button" class="btn-mini excluir" data-acao="excluir-foto">Excluir</button>
           </div>`).join("")}
       </div>`
-    : `<p class="aviso-vazio">Nenhuma foto de layout ainda.<br>
-        Tire uma foto do seu ponto e salve aqui para comparar depois.</p>`}`;
+    : estadoVazio(
+        ICONES.imagem,
+        "Nenhuma foto de layout ainda",
+        "Tire uma foto do seu ponto e salve aqui para comparar a exposição depois."
+      )}`;
 
   el("btn-add-foto").onclick = async () => {
     const arquivo = el("layout-arquivo").files?.[0];

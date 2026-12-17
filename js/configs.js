@@ -1,12 +1,16 @@
 // Aba Configurações:
 // - adicionar produto/marca por código de barras (câmera ou EAN digitado)
 // - gerenciar marcas (adicionar por nome, mostrar/ocultar, excluir)
+// - aparência: cor do tema e estoque mínimo do alerta
 import {
   collection, getDocs, doc, setDoc, addDoc, updateDoc, deleteDoc
 } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
 import { db } from "./firebase.js";
 import { el, escaparHtml, lerPreco, slugMarca, mostrarStatus } from "./utils.js";
 import { iniciarScanner, pararScanner, consultarEan } from "./scanner.js";
+import {
+  TEMAS, getTema, getEstoqueMinimo, salvarTema, salvarEstoqueMinimo
+} from "./preferencias.js";
 
 let uid = null;
 let marcas = [];
@@ -39,7 +43,8 @@ async function garantirMarca(nome) {
 function renderizar() {
   const container = el("aba-configs");
   container.innerHTML = `
-    <h2 class="aba-titulo">⚙️ Configurações</h2>
+    <h2 class="aba-titulo">Configurações</h2>
+    <p class="aba-subtitulo">Produtos, marcas e a cara do seu app.</p>
 
     <div class="card">
       <h3>📷 Adicionar por código de barras</h3>
@@ -48,7 +53,7 @@ function renderizar() {
         O app procura nome, marca e foto na internet; se não achar,
         você completa na mão.
       </p>
-      <div id="scanner-area"></div>
+      <div id="scanner-area" class="scanner-area"></div>
       <button id="btn-escanear" class="btn-principal" type="button">📷 Escanear com a câmera</button>
       <button id="btn-parar-scan" class="btn-secundario oculto" type="button">Parar câmera</button>
       <div class="linha-flex">
@@ -77,11 +82,70 @@ function renderizar() {
           </div>`).join("")
         : `<p class="status-msg">Nenhuma marca ainda. Adicione a primeira acima ou escaneie um produto.</p>`}
       </div>
-    </div>`;
+    </div>
+
+    <div class="card">
+      <h3>🎨 Aparência</h3>
+      <p style="font-size:13px; opacity:0.85;">Escolha a cor do aplicativo:</p>
+      <div class="temas-grade">
+        ${TEMAS.map(t => `
+          <button type="button" class="tema-opcao ${getTema() === t.id ? "selecionado" : ""}"
+                  data-tema="${t.id}" aria-label="Tema ${t.nome}">
+            <span class="tema-bolinha" style="background: linear-gradient(135deg, ${t.secundaria}, ${t.destaque});"></span>
+            ${t.nome}
+          </button>`).join("")}
+      </div>
+      <label>Estoque mínimo para alerta (unidades)</label>
+      <div class="linha-flex">
+        <input id="estoque-minimo" class="campo" inputmode="numeric" type="number" min="0"
+               value="${getEstoqueMinimo()}">
+        <button id="btn-salvar-minimo" class="btn-principal" type="button" style="flex:0 0 120px;">Salvar</button>
+      </div>
+      <p style="font-size:13px; opacity:0.85;">
+        Produtos com quantidade igual ou menor que esse número
+        ganham o selo "Estoque baixo" e aparecem no Início.
+      </p>
+      <p id="aparencia-status" class="status-msg"></p>
+    </div>
+
+    <p class="versao-app">Estoque Pro v1.1</p>`;
 
   ligarScanner();
   ligarMarcas();
+  ligarAparencia();
   if (produtoPendente) renderizarPendente();
+}
+
+function ligarAparencia() {
+  el("aba-configs").querySelectorAll("[data-tema]").forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.tema;
+      el("aba-configs").querySelectorAll("[data-tema]").forEach(b =>
+        b.classList.toggle("selecionado", b.dataset.tema === id));
+      try {
+        await salvarTema(uid, id);
+        mostrarStatus(el("aparencia-status"), "Cor do aplicativo salva.", "ok");
+      } catch (e) {
+        mostrarStatus(el("aparencia-status"),
+          "A cor mudou aqui, mas não deu para salvar na conta.", "erro");
+      }
+    };
+  });
+
+  el("btn-salvar-minimo").onclick = async () => {
+    const btn = el("btn-salvar-minimo");
+    btn.disabled = true;
+    try {
+      const minimo = await salvarEstoqueMinimo(uid, el("estoque-minimo").value);
+      el("estoque-minimo").value = minimo;
+      mostrarStatus(el("aparencia-status"),
+        `Estoque mínimo salvo: alerta com ${minimo} un. ou menos.`, "ok");
+    } catch (e) {
+      mostrarStatus(el("aparencia-status"), "Não deu para salvar. Tente de novo.", "erro");
+    } finally {
+      btn.disabled = false;
+    }
+  };
 }
 
 function ligarScanner() {
@@ -274,12 +338,14 @@ function ligarMarcas() {
   });
 }
 
-export async function initConfigs(user) {
+export async function initConfigs(user, opcoes = {}) {
   uid = user.uid;
   el("aba-configs").innerHTML = `<p class="aviso-vazio">Carregando configurações...</p>`;
   try {
     await carregarMarcas();
     renderizar();
+    // Ação rápida "Escanear produto" do Início: já abre a câmera.
+    if (opcoes.acao === "escanear") el("btn-escanear")?.click();
   } catch (e) {
     el("aba-configs").innerHTML =
       `<p class="aviso-vazio">Erro ao carregar. Verifique a internet e abra a aba de novo.</p>`;
