@@ -12,14 +12,19 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
-<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/style.css?v=11">
 </head>
 <body>
 
 <!-- ============ LOGIN / CADASTRO ============ -->
 <section id="tela-login" class="tela-login">
   <div class="login-card">
-    <h1 class="login-logo">📦 Estoque Pro</h1>
+    <div class="login-marca">
+      <span class="logo-marca" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+      </span>
+      <h1 class="login-logo">Estoque Pro</h1>
+    </div>
     <p class="login-sub">Controle de estoque e validades para promotores</p>
 
     <label for="login-email">E-mail</label>
@@ -38,18 +43,28 @@
     <button id="btn-entrar" class="btn-principal" type="button">Entrar</button>
     <button id="btn-cadastrar" class="btn-secundario oculto" type="button">Criar conta</button>
     <button id="btn-alternar-login" class="btn-link" type="button">Ainda não tenho conta</button>
+    <p class="versao-app">Estoque Pro v1.1</p>
   </div>
 </section>
 
 <!-- ============ APP ============ -->
 <div id="app" class="oculto">
   <header class="topo">
-    <span class="topo-logo">📦 Estoque Pro</span>
+    <div class="topo-marca">
+      <span class="logo-marca pequena" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+      </span>
+      <div class="topo-textos">
+        <span class="topo-logo">Estoque Pro</span>
+        <span id="topo-saudacao" class="topo-saudacao">Olá!</span>
+      </div>
+    </div>
     <span id="topo-usuario" class="topo-usuario"></span>
   </header>
 
   <main id="conteudo">
-    <section id="aba-estoque" class="aba"></section>
+    <section id="aba-inicio" class="aba"></section>
+    <section id="aba-estoque" class="aba oculto"></section>
     <section id="aba-validades" class="aba oculto"></section>
     <section id="aba-layout" class="aba oculto"></section>
     <section id="aba-chat" class="aba oculto"></section>
@@ -58,16 +73,31 @@
   </main>
 
   <nav class="menu-inferior">
-    <button type="button" data-aba="estoque" class="menu-btn ativo"><span class="menu-icone">📦</span>Estoque</button>
-    <button type="button" data-aba="validades" class="menu-btn"><span class="menu-icone">📅</span>Validades</button>
-    <button type="button" data-aba="layout" class="menu-btn"><span class="menu-icone">🖼️</span>Layout</button>
-    <button type="button" data-aba="chat" class="menu-btn"><span class="menu-icone">💬</span>Chat</button>
-    <button type="button" data-aba="perfil" class="menu-btn"><span class="menu-icone">👤</span>Perfil</button>
-    <button type="button" data-aba="configs" class="menu-btn"><span class="menu-icone">⚙️</span>Config.</button>
+    <button type="button" data-aba="inicio" class="menu-btn ativo">
+      <span class="menu-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>Início
+    </button>
+    <button type="button" data-aba="estoque" class="menu-btn">
+      <span class="menu-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>Estoque
+    </button>
+    <button type="button" data-aba="validades" class="menu-btn">
+      <span class="menu-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Validade
+    </button>
+    <button type="button" data-aba="layout" class="menu-btn">
+      <span class="menu-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>Layout
+    </button>
+    <button type="button" data-aba="chat" class="menu-btn">
+      <span class="menu-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></span>Chat
+    </button>
+    <button type="button" data-aba="perfil" class="menu-btn">
+      <span class="menu-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>Perfil
+    </button>
+    <button type="button" data-aba="configs" class="menu-btn">
+      <span class="menu-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>Config.
+    </button>
   </nav>
 </div>
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<script type="module" src="./js/app.js"></script>
+<script type="module" src="./js/app.js?v=11"></script>
 </body>
 </html>
