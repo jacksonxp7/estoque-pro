@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Estoque Pro</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN / CADASTRO ============ -->
+<section id="tela-login" class="tela-login">
+  <div class="login-card">
+    <h1 class="login-logo">📦 Estoque Pro</h1>
+    <p class="login-sub">Controle de estoque e validades para promotores</p>
+
+    <label for="login-email">E-mail</label>
+    <input id="login-email" type="email" autocomplete="email" placeholder="seu@email.com">
+
+    <label for="login-senha">Senha</label>
+    <input id="login-senha" type="password" autocomplete="current-password" placeholder="Sua senha">
+
+    <div id="login-nome-wrap" class="oculto">
+      <label for="login-nome">Seu nome</label>
+      <input id="login-nome" type="text" autocomplete="name" placeholder="Como quer ser chamado">
+    </div>
+
+    <p id="login-status" class="status-msg"></p>
+
+    <button id="btn-entrar" class="btn-principal" type="button">Entrar</button>
+    <button id="btn-cadastrar" class="btn-secundario oculto" type="button">Criar conta</button>
+    <button id="btn-alternar-login" class="btn-link" type="button">Ainda não tenho conta</button>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="oculto">
+  <header class="topo">
+    <span class="topo-logo">📦 Estoque Pro</span>
+    <span id="topo-usuario" class="topo-usuario"></span>
+  </header>
+
+  <main id="conteudo">
+    <section id="aba-estoque" class="aba"></section>
+    <section id="aba-validades" class="aba oculto"></section>
+    <section id="aba-layout" class="aba oculto"></section>
+    <section id="aba-chat" class="aba oculto"></section>
+    <section id="aba-perfil" class="aba oculto"></section>
+    <section id="aba-configs" class="aba oculto"></section>
+  </main>
+
+  <nav class="menu-inferior">
+    <button type="button" data-aba="estoque" class="menu-btn ativo"><span class="menu-icone">📦</span>Estoque</button>
+    <button type="button" data-aba="validades" class="menu-btn"><span class="menu-icone">📅</span>Validades</button>
+    <button type="button" data-aba="layout" class="menu-btn"><span class="menu-icone">🖼️</span>Layout</button>
+    <button type="button" data-aba="chat" class="menu-btn"><span class="menu-icone">💬</span>Chat</button>
+    <button type="button" data-aba="perfil" class="menu-btn"><span class="menu-icone">👤</span>Perfil</button>
+    <button type="button" data-aba="configs" class="menu-btn"><span class="menu-icone">⚙️</span>Config.</button>
+  </nav>
+</div>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
