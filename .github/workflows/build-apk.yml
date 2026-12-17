@@ -37,9 +37,9 @@ jobs:
       - name: Adicionar plataforma Android
         run: npx cap add android
 
-      - name: Permitir uso da câmera
+      - name: Permitir câmera e notificações
         run: |
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
